@@ -23,12 +23,18 @@ export default async function handler(req, res) {
     });
   }
 
-  const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
-    auth: { persistSession: false }
-  });
+  let supabase;
+  try {
+    supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
+      auth: { persistSession: false }
+    });
+  } catch (e) {
+    return res.status(500).json({ error: '클라이언트 생성 실패', _debug: String(e && e.message) });
+  }
 
   // ── 조회 ──────────────────────────────
   if (req.method === 'GET') {
+    try {
     const { data, error } = await supabase
       .from('guestbook')
       .select('name, message, created_at')
@@ -36,9 +42,12 @@ export default async function handler(req, res) {
       .limit(100);
 
     if (error) {
-      return res.status(500).json({ error: '조회에 실패했습니다.' });
+      return res.status(500).json({ error: '조회에 실패했습니다.', _debug: error.message, _code: error.code, _hint: error.hint });
     }
     return res.status(200).json({ entries: data });
+    } catch (e) {
+      return res.status(500).json({ error: '조회 예외', _debug: String(e && e.message) });
+    }
   }
 
   // ── 저장 ──────────────────────────────
