@@ -29,24 +29,24 @@ export default async function handler(req, res) {
       auth: { persistSession: false }
     });
   } catch (e) {
-    return res.status(500).json({ error: '클라이언트 생성 실패', _debug: String(e && e.message) });
+    return res.status(500).json({ error: '서버 초기화에 실패했습니다. 잠시 후 다시 시도해 주세요.' });
   }
 
   // ── 조회 ──────────────────────────────
   if (req.method === 'GET') {
     try {
-    const { data, error } = await supabase
-      .from('guestbook')
-      .select('name, message, created_at')
-      .order('created_at', { ascending: false })
-      .limit(100);
+      const { data, error } = await supabase
+        .from('guestbook')
+        .select('name, message, created_at')
+        .order('created_at', { ascending: false })
+        .limit(100);
 
-    if (error) {
-      return res.status(500).json({ error: '조회에 실패했습니다.', _debug: error.message, _code: error.code, _hint: error.hint });
-    }
-    return res.status(200).json({ entries: data });
+      if (error) {
+        return res.status(500).json({ error: '조회에 실패했습니다.' });
+      }
+      return res.status(200).json({ entries: data });
     } catch (e) {
-      return res.status(500).json({ error: '조회 예외', _debug: String(e && e.message) });
+      return res.status(500).json({ error: '조회에 실패했습니다. 잠시 후 다시 시도해 주세요.' });
     }
   }
 
@@ -70,16 +70,20 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: `메시지는 ${MSG_MIN}~${MSG_MAX}자여야 합니다.` });
     }
 
-    const { data, error } = await supabase
-      .from('guestbook')
-      .insert({ name, message })
-      .select('name, message, created_at')
-      .single();
+    try {
+      const { data, error } = await supabase
+        .from('guestbook')
+        .insert({ name, message })
+        .select('name, message, created_at')
+        .single();
 
-    if (error) {
-      return res.status(500).json({ error: '저장에 실패했습니다.' });
+      if (error) {
+        return res.status(500).json({ error: '저장에 실패했습니다.' });
+      }
+      return res.status(201).json({ entry: data });
+    } catch (e) {
+      return res.status(500).json({ error: '저장에 실패했습니다. 잠시 후 다시 시도해 주세요.' });
     }
-    return res.status(201).json({ entry: data });
   }
 
   // ── 그 외 메서드 ──────────────────────
