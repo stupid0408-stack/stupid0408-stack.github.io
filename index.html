@@ -7,6 +7,9 @@
 <meta name="description" content="함승호의 비즈니스·데이터 분석 포트폴리오">
 <meta name="author" content="함승호 (Ham Seungho)">
 <title>함승호 | Business & Data Portfolio</title>
+<!-- 파비콘 (인라인 SVG — 별도 파일 불필요, 탭에 H 모노그램 표시) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2360a5fa'/%3E%3Cstop offset='1' stop-color='%235eead4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23080f1e'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='40' font-weight='800' text-anchor='middle' fill='url(%23g)'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2360a5fa'/%3E%3Cstop offset='1' stop-color='%235eead4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23080f1e'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='40' font-weight='800' text-anchor='middle' fill='url(%23g)'%3EH%3C/text%3E%3C/svg%3E">
 
 <!-- ===== 공유용 메타태그 (Open Graph) — 카카오톡/슬랙/링크드인 미리보기 ===== -->
 <meta property="og:type" content="website">
@@ -610,8 +613,7 @@ section.content-section {
 }
 .project-toggle:hover { border-color: var(--mint); background: var(--tag-bg); }
 .project-toggle:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
-.project-toggle .chevron { transition: transform .3s; }
-.project-toggle[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+.project-toggle .chevron { transition: transform .3s; display: inline-block; }
 
 .project-detail {
   position: relative;
@@ -640,6 +642,26 @@ section.content-section {
 }
 .project-detail-inner p:last-child { margin-bottom: 0; }
 .project-detail-inner strong { color: var(--text); font-weight: 800; }
+.project-evidence {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.project-evidence .ev {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--tag-text);
+  background: var(--tag-bg);
+  border: 1px solid var(--tag-border);
+  border-radius: 999px;
+  padding: 5px 11px;
+  line-height: 1.4;
+}
+.project-evidence .ev a { color: var(--blue); text-decoration: none; font-weight: 800; }
+.project-evidence .ev a:hover { text-decoration: underline; }
 
 /* ===== Timeline ===== */
 .timeline {
@@ -788,6 +810,9 @@ footer {
   border-color: var(--mint);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--mint) 18%, transparent);
 }
+.gb-input::placeholder, .gb-textarea::placeholder { color: var(--muted); opacity: 1; }
+[data-theme="light"] .gb-input::placeholder,
+[data-theme="light"] .gb-textarea::placeholder { color: #44556f; }
 .gb-textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
 .gb-submit { align-self: flex-start; border: none; }
 .gb-submit:disabled { opacity: .55; cursor: not-allowed; transform: none; }
@@ -821,6 +846,7 @@ footer {
   margin-bottom: 8px;
 }
 .gb-entry-name { font-weight: 800; font-size: 14px; color: var(--mint); }
+[data-theme="light"] .gb-entry-name { color: #0a6b61; }
 .gb-entry-date { font-size: 11px; color: var(--muted); white-space: nowrap; }
 .gb-entry-msg { font-size: 14px; color: var(--text); line-height: 1.7; white-space: pre-wrap; word-break: break-word; }
 .gb-empty { color: var(--muted); font-size: 14px; padding: 10px 2px; }
@@ -992,10 +1018,10 @@ footer {
     </div>
 
     <div class="stats-grid">
-      <a class="stat reveal" href="#projects" aria-label="주요 프로젝트 섹션으로 이동"><div class="stat-num" data-count="4"><span>0</span></div><div class="stat-label">주요 프로젝트</div></a>
-      <a class="stat reveal d1" href="#awards" aria-label="수상 경력 섹션으로 이동"><div class="stat-num" data-count="3"><span>0</span></div><div class="stat-label">수상 경력</div></a>
-      <a class="stat reveal d2" href="#skills" aria-label="구사 언어가 포함된 Skills 섹션으로 이동"><div class="stat-num" data-count="3"><span>0</span><span class="suffix">개국어</span></div><div class="stat-label">구사 언어</div></a>
-      <a class="stat reveal d3" href="#experience" aria-label="대외 활동(Experience) 섹션으로 이동"><div class="stat-num" data-count="5"><span>0</span><span class="suffix">+</span></div><div class="stat-label">대외 활동</div></a>
+      <a class="stat reveal" href="#projects" aria-label="주요 프로젝트 섹션으로 이동"><div class="stat-num" data-count="4"><span>4</span></div><div class="stat-label">주요 프로젝트</div></a>
+      <a class="stat reveal d1" href="#awards" aria-label="수상 경력 섹션으로 이동"><div class="stat-num" data-count="3"><span>3</span></div><div class="stat-label">수상 경력</div></a>
+      <a class="stat reveal d2" href="#skills" aria-label="구사 언어가 포함된 Skills 섹션으로 이동"><div class="stat-num" data-count="3"><span>3</span><span class="suffix">개국어</span></div><div class="stat-label">구사 언어</div></a>
+      <a class="stat reveal d3" href="#experience" aria-label="대외 활동(Experience) 섹션으로 이동"><div class="stat-num" data-count="5"><span>5</span><span class="suffix">+</span></div><div class="stat-label">대외 활동</div></a>
     </div>
   </div>
 </section>
@@ -1035,6 +1061,10 @@ footer {
             <p><strong>분석 과정</strong> · 매장의 월별·요일별·시간대별 매출 데이터를 쪼개어 패턴을 정리하고, 상권 특성(유동인구·주변 업종·고객층)을 함께 살폈습니다. 여기에 현장 관찰과 고객·점주 인터뷰를 더해, 데이터에서 보이는 공백 시간대의 원인을 현장에서 확인했습니다.</p>
             <p><strong>내 역할</strong> · 매출 데이터 정리와 시간대별 패턴 해석을 담당했고, 관찰·인터뷰에서 얻은 정성 정보를 데이터와 연결해 개선안으로 묶는 작업을 맡았습니다.</p>
             <p><strong>결과·인사이트</strong> · 공백 시간대를 겨냥한 POP 배치, 고객 유입 동선 개선, 판매 촉진안을 제안했습니다. 숫자(매출)와 현장(관찰·인터뷰)을 교차 검증해야 실제로 실행 가능한 전략이 나온다는 것을 배웠습니다.</p>
+            <div class="project-evidence">
+              <span class="ev">📌 프랜차이즈 영업관리 실무 교육 과제</span>
+              <span class="ev">📊 분석 축 3종 · 월별·요일별·시간대별 매출</span>
+            </div>
           </div>
         </div>
       </article>
@@ -1065,6 +1095,10 @@ footer {
             <p><strong>분석 과정</strong> · 대기가 집중되는 시간대와 혼잡 지점을 파악하고, 사용자(학생)의 불편과 식당 측 운영 효율을 양쪽에서 살펴 개선 포인트를 정리했습니다.</p>
             <p><strong>내 역할</strong> · 사용자 불편 지점을 서비스 흐름으로 정리하고, AI를 어디에 적용하면 대기 문제를 줄일 수 있는지 아이디어를 구체화하는 기획을 맡았습니다.</p>
             <p><strong>결과·인사이트</strong> · AI를 활용한 대기열 개선 아이디어와 서비스 흐름을 제안했습니다. 기술은 목적이 아니라 문제 해결의 수단이며, 사용자 관점에서 설계해야 한다는 것을 배웠습니다.</p>
+            <div class="project-evidence">
+              <span class="ev">🎓 국민대학교 캡스톤 프로젝트</span>
+              <span class="ev">👥 사용자·운영 2개 관점으로 개선안 설계</span>
+            </div>
           </div>
         </div>
       </article>
@@ -1094,6 +1128,10 @@ footer {
             <p><strong>분석 과정</strong> · 병원 운영에 인공지능 기술을 접목할 수 있는 지점을 찾고, 그 기술이 ESG 가치(환경·사회·지배구조)와 어떻게 연결되는지 경영적 관점에서 분석했습니다.</p>
             <p><strong>내 역할</strong> · AI 기술의 활용 가능성을 경영·ESG 관점으로 해석하고, 제안을 학술제 발표 형태로 구성하는 데 참여했습니다.</p>
             <p><strong>결과·인사이트</strong> · AI 기반 병원 ESG 경영 방안을 제안했습니다. 기술을 비즈니스·사회적 가치 관점에서 해석하는 시야를 넓혔습니다.</p>
+            <div class="project-evidence">
+              <span class="ev">🏛 경영정보학부 ESG 경영 학술제 발표</span>
+              <span class="ev">🌱 환경·사회·지배구조 3축 기준 분석</span>
+            </div>
           </div>
         </div>
       </article>
@@ -1123,6 +1161,10 @@ footer {
             <p><strong>분석 과정</strong> · 소비자 조사와 FGI(표적집단면접)로 고객의 니즈와 브랜드 인식을 분석하고, 경쟁 브랜드 대비 포지셔닝 공간을 찾았습니다.</p>
             <p><strong>내 역할</strong> · FGI에서 나온 정성 정보를 정리해 포지셔닝 전략으로 연결하고, 마케팅 전략안의 실행 가능성을 검토하는 작업에 참여했습니다.</p>
             <p><strong>결과·인사이트</strong> · 소비자 분석에 기반한 브랜드 포지셔닝과 마케팅 전략을 수립했습니다. 정성 조사 결과를 실제 전략으로 옮기는 과정을 경험했습니다.</p>
+            <div class="project-evidence">
+              <span class="ev">🍦 월드콘 브랜드 마케팅 전략 프로젝트</span>
+              <span class="ev">🗣 FGI(표적집단면접) 기반 정성 조사 수행</span>
+            </div>
           </div>
         </div>
       </article>
@@ -1328,7 +1370,7 @@ footer {
 <section class="content-section" id="contact">
   <div class="container">
     <div class="contact-panel reveal">
-      <span class="eyebrow">06 / Get In Touch</span>
+      <span class="eyebrow">07 / Get In Touch</span>
       <h2>Let's Connect.</h2>
       <p>
         새로운 아이디어와 기회를 연결하는 대화를 환영합니다.<br>
@@ -1418,18 +1460,18 @@ const revealObserver = new IntersectionObserver((entries) => {
         const target = +num.dataset.count;
         const span = num.querySelector('span');
         let cur = 0;
-        const step = Math.max(1, Math.round(target / 24));
+        const step = Math.max(1, Math.round(target / 10));
         const tick = () => {
           cur = Math.min(target, cur + step);
           span.textContent = cur;
-          if (cur < target) requestAnimationFrame(tick);
+          if (cur < target) setTimeout(() => requestAnimationFrame(tick), 40);
         };
         tick();
       }
       revealObserver.unobserve(entry.target);
     }
   });
-}, { threshold: 0.12 });
+}, { threshold: 0.12, rootMargin: '0px 0px -10% 0px' });
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
 /* 네비 현재 섹션 하이라이트 */
@@ -1472,6 +1514,8 @@ document.querySelectorAll('.project-toggle').forEach(btn => {
     const isOpen = detail.classList.toggle('open');
     btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     btn.firstChild.textContent = isOpen ? '접기 ' : '자세히 보기 ';
+    const chevron = btn.querySelector('.chevron');
+    if (chevron) chevron.textContent = isOpen ? '▴' : '▾';
   });
 });
 </script>
